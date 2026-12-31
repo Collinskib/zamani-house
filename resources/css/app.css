@@ -107,6 +107,7 @@ textarea {
     color: var(--color-ivory);
     background: var(--color-canopy);
     transition: opacity 420ms var(--ease-soft), visibility 420ms var(--ease-soft);
+    animation: loader-failsafe 420ms var(--ease-soft) 1.8s forwards;
 }
 
 .edge-loader::before {
@@ -156,6 +157,14 @@ textarea {
 
 @keyframes loader-orbit {
     to { transform: rotate(1turn); }
+}
+
+@keyframes loader-failsafe {
+    to {
+        visibility: hidden;
+        opacity: 0;
+        pointer-events: none;
+    }
 }
 
 .site-header {
